@@ -52,10 +52,10 @@ jobs:
           show-channel-urls: true
 
       - name: Build and upload the conda package
-        uses: uibcdf/action-build-and-upload-conda-packages@v1.4.0
+        uses: ACCESS-NRI/action-build-and-upload-conda-packages@v3.1.0
         with:
           meta_yaml_dir: .conda
-          python-version: 3.11
+          conda_build_args: --override-channels -c conda-forge --python 3.11
           user: accessnri
           label: main
           token: ${{ secrets.anaconda_token }}
