@@ -1,5 +1,4 @@
-{% set data = load_setup_py_data(setup_file='../setup.py', from_recipe_dir=True) %}
-{% set version = data.get('version') %}
+{% set version = environ.get('RELEASE_VERSION') or load_setup_py_data(setup_file='../setup.py', from_recipe_dir=True).get('version') %}
 
 package:
   name: intake-dataframe-catalog
@@ -11,22 +10,34 @@ source:
 build:
   noarch: python
   number: 0
-  script: "{{ PYTHON }} -m pip install . -vv"
+  script: "{{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation"
 
 requirements:
   host:
     - python
     - pip
     - versioneer
+    - setuptools >=61.0.0
   run:
     - python >=3.10
+    - fsspec
     - intake >=0.7.0
+    - itables
+    - numpy
     - pandas
-    - polars >=1.12
+    - polars >=1.12,<1.33
+    - pyyaml
+    - toolz
 
 test:
   imports:
     - intake_dataframe_catalog
+    - intake_dataframe_catalog.core
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python {{ python }}
 
 about:
   home: https://github.com/ACCESS-NRI/intake-dataframe-catalog

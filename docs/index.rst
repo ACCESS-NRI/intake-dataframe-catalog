@@ -6,6 +6,7 @@
 
    getting_started/index
    reference/index
+   releasing
 
 Get in touch
 ------------
