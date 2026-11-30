@@ -16,7 +16,7 @@ classifiers = [
 dependencies = [
     "intake >= 0.7.0",
     "itables",
-    "pandas",
+    "pandas<3",
     "polars>=1.12,<1.33"
 ]
 dynamic = ["version"]

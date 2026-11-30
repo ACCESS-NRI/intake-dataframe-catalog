@@ -24,7 +24,7 @@ requirements:
     - intake >=0.7.0
     - itables
     - numpy
-    - pandas
+    - pandas <3
     - polars >=1.12,<1.33
     - pyyaml
     - toolz
